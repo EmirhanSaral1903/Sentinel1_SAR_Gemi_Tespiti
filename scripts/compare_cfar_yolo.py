@@ -102,7 +102,8 @@ def main():
                              recall=round(rb, 4), score_thr=float(thr), max_recall=float(r[-1]) if len(r) else 0)
         ax1.plot(r, p, label=f"{name} (AP={ap_:.3f})")
         ax2.semilogx(np.maximum(fa, 1e-3), pd, label=name)
-    ax1.set(xlabel="recall", ylabel="precision", title=f"PR ({a.criterion}, IoU>={a.iou})",
+    crit = f"IoU >= {a.iou}" if a.criterion == "iou" else "centre inside GT box"
+    ax1.set(xlabel="recall", ylabel="precision", title=f"PR ({crit})",
             xlim=(0, 1), ylim=(0, 1.02))
     ax2.set(xlabel="false alarms / image", ylabel="Pd", title="FROC", ylim=(0, 1.02))
     for ax in (ax1, ax2):

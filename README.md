@@ -21,6 +21,18 @@ Yalnızca NumPy/SciPy, C++ ve isteğe bağlı olarak YOLO için Ultralytics kull
 | `sarship/focusing` | Ham stripmap eko simülasyonu, **Range-Doppler Algoritması** (Cumming & Wong), IRW/PSLR/ISLR analizi |
 | `sarship/simulation` | K-dağılımlı deniz, kara ve gemiler içeren sentetik sahne; S1 benzeri yörünge; format-uyumlu sahte SAFE üreteci |
 
+## Örnek sonuçlar
+
+Aşağıdaki tüm görseller depodaki betiklerle üretildi ve `outputs/` klasöründe duruyor. Gerçek veri
+yerine sentetik sahne ve format-uyumlu sahte bir Sentinel-1 ürünü kullanıldı; ayrıntılar ilgili bölümlerde.
+
+| | |
+|---|---|
+| ![Pfa deneyi](outputs/pfa_experiment.png) | ![CFAR PR ve FROC](outputs/compare_synthetic/pr_froc.png) |
+| **Teorik ve gözlenen Pfa.** K clutter'da CA/OS tasarım Pfa'sını 300 kata kadar aşıyor, K-CFAR tutuyor. | **CFAR karşılaştırması.** Sentetik test setinde PR ve FROC eğrileri. |
+| ![Uçtan uca demo](outputs/demo/end_to_end.png) | ![RDA nokta hedef](outputs/rda/point_target.png) |
+| **Tespit + geokod + AIS.** Azimut kayması düzeltmesiyle AIS konum farkı 71 m'den 15 m'ye iniyor. | **RDA odaklama.** Nokta hedefin menzil ve azimut kesitleri; PSLR −13.28 dB (teori −13.26). |
+
 ---
 
 ## Kurulum
@@ -177,6 +189,15 @@ Sentetik test setindeki sonuçlar (30 görüntü, merkez ölçütü):
 | OS-CFAR | 0.947 |
 | K-CFAR (log-moment) | **0.993** |
 
+![CFAR PR ve FROC](outputs/compare_synthetic/pr_froc.png)
+
+*Solda PR eğrileri, sağda FROC (görüntü başına yanlış alarm, log eksen). K-CFAR, yanlış alarm
+neredeyse sıfırken bile gemilerin ~%95'ini buluyor. OS-CFAR'ın en yüksek puanlı tespitleri arasında
+birkaç yanlış alarm var; bu yüzden eğrisi düşük yanlış alarm bölgesinde geride kalıyor.*
+
+YOLO bu grafiğe `--weights` ile eklenir. Depodaki YOLO duman testi (3 epoch, sıfırdan) sadece hattın
+çalıştığını doğrulamak içindi; anlamlı bir karşılaştırma için hazır ağırlıktan başlayan tam bir eğitim gerekir.
+
 Gerçek SSDD/HRSID'de beklenen tablo farklıdır: kıyı içi (inshore) görüntülerde, kara maskesi olmadığı için
 CFAR liman yapılarında yanlış alarm üretir. YOLO ise bağlamı öğrenir. Açık deniz (offshore) görüntülerde
 K-CFAR'ın YOLO'ya yaklaşması beklenir. Bu karşılaştırma projenin ana tartışma konusu.
@@ -248,6 +269,14 @@ kalibrasyon, titiz geokodlama ve AIS aynı sonucu verdi (kayma düzeltmesiyle me
 
 Çıktılar: `detections.csv`, `detections.geojson` (QGIS'te doğrudan açılır), `quicklook.png`, `summary.json`.
 
+Sahte SAFE ürünü üzerinde üretilen örnek `quicklook.png`:
+
+![Sentinel-1 hattı quick-look](outputs/s1_fake_run/quicklook.png)
+
+*Sarı çizgi otomatik kara maskesi, camgöbeği kutular K-CFAR tespitleri (Pfa = 1e-6). Kırmızı ×, AIS
+konumlarının yalnızca zaman hizalanmış hâli; yeşil +, hareketli hedef azimut kayması da uygulanmış hâli.
+Yeşil işaretler tespitlerin üzerine oturuyor, kırmızılar hızlı gemilerde azimut yönünde yüzlerce metre kayık.*
+
 Veri kaynakları:
 
 * **Sentinel-1 GRD:** Copernicus Data Space Ecosystem (dataspace.copernicus.eu), ücretsiz hesap gerekir.
@@ -281,6 +310,15 @@ olacak şekilde seçildi, böylece RCMC'nin etkisi görünür.
 | Azimut IRW | 3.75 m (≈ L_a/2) | 4.12 m (anten deseni ağırlığı nedeniyle genişliyor) |
 | Azimut PSLR | (ağırlıklı) | −17.7 dB |
 | RCMC olmadan | | azimut IRW 8.55 m, tepe kaybı −7.9 dB |
+
+![Nokta hedef analizi](outputs/rda/point_target.png)
+
+*Merkez hedefin 16 kat örneklenmiş tepki fonksiyonu ve kesitleri. Kırmızı kesikli çizgi teorik sinc
+PSLR'ı (−13.26 dB), noktalı çizgi −3 dB seviyesi (IRW ölçümü). Menzilde sinc tepkisi teoriyle örtüşüyor.
+Azimutta anten deseni ağırlığı yan lobları düşürüp ana lobu genişletiyor.*
+
+İşlem zincirinin tüm adımları (ham veri, menzil sıkıştırma, RCMC öncesi ve sonrası range-Doppler alanı,
+RCMC'siz ve RCMC'li odaklama):
 
 ![rda](outputs/rda/rda_chain.png)
 
