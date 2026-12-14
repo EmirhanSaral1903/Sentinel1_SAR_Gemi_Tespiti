@@ -1,0 +1,55 @@
+{
+  "theory": {
+    "range_irw_m": 0.8853870592933333,
+    "azimuth_irw_m": 3.750000000000001,
+    "pslr_db": -13.26,
+    "islr_db": -9.7
+  },
+  "targets": [
+    {
+      "target": 0,
+      "peak": [
+        1024,
+        1024
+      ],
+      "range_irw_m": 0.887,
+      "range_pslr_db": -13.285,
+      "range_islr_db": -10.086,
+      "azimuth_irw_m": 4.123,
+      "azimuth_pslr_db": -17.732,
+      "azimuth_islr_db": -15.116,
+      "azimuth_irw_no_rcmc_m": 8.552,
+      "peak_loss_no_rcmc_db": -7.9
+    },
+    {
+      "target": 1,
+      "peak": [
+        1164,
+        1204
+      ],
+      "range_irw_m": 0.887,
+      "range_pslr_db": -13.277,
+      "range_islr_db": -10.078,
+      "azimuth_irw_m": 4.124,
+      "azimuth_pslr_db": -17.727,
+      "azimuth_islr_db": -15.112,
+      "azimuth_irw_no_rcmc_m": 8.549,
+      "peak_loss_no_rcmc_db": -7.9
+    },
+    {
+      "target": 2,
+      "peak": [
+        904,
+        880
+      ],
+      "range_irw_m": 0.89,
+      "range_pslr_db": -13.249,
+      "range_islr_db": -10.091,
+      "azimuth_irw_m": 4.123,
+      "azimuth_pslr_db": -17.744,
+      "azimuth_islr_db": -15.125,
+      "azimuth_irw_no_rcmc_m": 8.361,
+      "peak_loss_no_rcmc_db": -7.9
+    }
+  ]
+}

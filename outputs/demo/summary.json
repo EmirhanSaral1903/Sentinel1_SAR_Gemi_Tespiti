@@ -1,0 +1,27 @@
+{
+  "n_true_ships": 16,
+  "n_with_ais": 13,
+  "n_detections": 15,
+  "cfar_detected_true_ships": 14,
+  "max_abs_azimuth_shift_m": 417.32034174133094,
+  "matching_without_shift_correction": {
+    "n_detections": 15,
+    "n_ais": 13,
+    "matched": 9,
+    "det_without_ais": 6,
+    "ais_without_det": 4,
+    "ais_detection_rate": 0.6923076923076923,
+    "median_offset_m": 70.66377046087865,
+    "rmse_offset_m": 141.32810895594687
+  },
+  "matching_with_shift_correction": {
+    "n_detections": 15,
+    "n_ais": 13,
+    "matched": 11,
+    "det_without_ais": 4,
+    "ais_without_det": 2,
+    "ais_detection_rate": 0.8461538461538461,
+    "median_offset_m": 15.056686050925144,
+    "rmse_offset_m": 25.437569559494076
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "window": {
+    "r0": 299,
+    "r1": 835,
+    "c0": 143,
+    "c1": 781
+  },
+  "bbox": [
+    3.35,
+    0.71,
+    3.4,
+    0.75
+  ],
+  "detector": "k",
+  "pfa": 1e-06,
+  "n_detections": 7,
+  "detected_pixel_fraction": 0.0006510416666666666,
+  "geocoding": {
+    "rigorous_vs_tiepoint_median_m": 8.370654237634266,
+    "rigorous_vs_tiepoint_max_m": 11.168831519735448
+  },
+  "ais_time": "2024-06-01T05:30:00.100500",
+  "ais_without_shift_correction": {
+    "n_detections": 7,
+    "n_ais": 7,
+    "matched": 5,
+    "det_without_ais": 2,
+    "ais_without_det": 2,
+    "ais_detection_rate": 0.7142857142857143,
+    "median_offset_m": 70.63320271871108,
+    "rmse_offset_m": 220.73161635389502
+  },
+  "ais_with_shift_correction": {
+    "n_detections": 7,
+    "n_ais": 7,
+    "matched": 5,
+    "det_without_ais": 2,
+    "ais_without_det": 2,
+    "ais_detection_rate": 0.7142857142857143,
+    "median_offset_m": 28.96397889193657,
+    "rmse_offset_m": 37.52271056027695
+  }
+}

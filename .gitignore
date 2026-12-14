@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+outputs/yolo/
+outputs/demo/*.SAFE/
+*.pt
+sarship/cfar/native/*.dll
+sarship/cfar/native/*.so
