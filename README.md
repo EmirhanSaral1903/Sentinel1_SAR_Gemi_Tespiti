@@ -6,6 +6,8 @@ AIS ile doğrulanmış, coğrafi koordinatlı gemi tespitlerine kadar giden zinc
 **hazır SAR kütüphanesi kullanılmadan** sıfırdan yazıldı (SNAP, pyroSAR, sarpy ve isce kullanılmıyor).
 Yalnızca NumPy/SciPy, C++ ve isteğe bağlı olarak YOLO için Ultralytics kullanılıyor.
 
+**Repo:** https://github.com/EmirhanSaral1903/Sentinel1_SAR_Gemi_Tespiti (gizli; erişim için davet gerekir)
+
 | Modül | İçerik |
 |---|---|
 | `sarship/io` | SAFE okuyucu: annotation (zamanlama, yörünge, `coordinateConversion`, geolocation grid), kalibrasyon ve gürültü LUT'ları (IPF < 2.9 ve ≥ 2.9), GeoTIFF pencere okuma |
@@ -23,21 +25,61 @@ Yalnızca NumPy/SciPy, C++ ve isteğe bağlı olarak YOLO için Ultralytics kull
 
 ## Kurulum
 
+**Gereksinimler:** Python 3.10 veya üzeri (3.12 ile test edildi), Git. C++ derleyicisi (g++/MinGW-w64
+veya clang) isteğe bağlıdır; yoksa her şey NumPy arka ucuyla çalışır, yalnızca OS-CFAR daha yavaştır.
+
+Aşağıdaki komutlar Windows PowerShell içindir. Linux/macOS'ta `.venv\Scripts\python` yerine
+`.venv/bin/python` yaz.
+
+**1. Repoyu klonla.** Repo gizli olduğu için önce GitHub'a giriş yapmış olmalısın (`gh auth login` ya da
+Git kimlik bilgileri).
+
+```powershell
+git clone https://github.com/EmirhanSaral1903/Sentinel1_SAR_Gemi_Tespiti.git
+```
+```powershell
+cd Sentinel1_SAR_Gemi_Tespiti
+```
+
+**2. Sanal ortamı oluştur ve bağımlılıkları kur.** `py` başlatıcısı yoksa `python -m venv .venv` kullan.
+
 ```powershell
 py -3.12 -m venv .venv
 ```
 ```powershell
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
+
+**3. C++ CFAR çekirdeğini derle (isteğe bağlı).** Derlenmiş kütüphane (`cfar_native.dll` / `.so`)
+repoda bulunmaz, her makinede bir kez derlenmesi gerekir. Derleyici bulunamazsa hata verir; bu durumda
+adımı atlayabilirsin.
+
 ```powershell
 .venv\Scripts\python -m sarship.cfar.build_native
 ```
+
+**4. Kurulumu doğrula.** Tüm testler geçmeli (yaklaşık 30 saniye). C++ kütüphanesi derlenmemişse
+arka uç karşılaştırma testi atlanır (skipped), diğerleri yine geçer.
+
 ```powershell
 .venv\Scripts\python -m pytest -q
 ```
 
-C++ derleyicisi yoksa (g++/MinGW veya clang) her şey NumPy arka ucuyla da çalışır. YOLO kullanmak için
-ayrıca `pip install ultralytics` gerekir.
+**5. Veri indirmeden ilk deneme.** Sentetik sahne, yörünge ve AIS ile uçtan uca demo; sonuçlar
+`outputs\demo\` klasörüne yazılır.
+
+```powershell
+.venv\Scripts\python scripts\demo_end_to_end.py --write-safe
+```
+
+**6. YOLO (isteğe bağlı).** Ultralytics, PyTorch'u da kurar; indirme büyüktür (CPU sürümü için birkaç
+yüz MB). GPU kullanacaksan PyTorch'u önce pytorch.org'daki CUDA talimatıyla kur.
+
+```powershell
+.venv\Scripts\python -m pip install ultralytics
+```
+
+Gerçek Sentinel-1 verisiyle çalıştırma için bkz. [Gerçek veriyle çalıştırma](#gerçek-veriyle-çalıştırma).
 
 ---
 
